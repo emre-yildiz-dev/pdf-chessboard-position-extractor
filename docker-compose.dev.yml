@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # Main FastAPI application (development mode)
+  app:
+    build: .
+    container_name: chessduel-api-dev
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEBUG=True
+      - REDIS_URL=redis://redis:6379
+      - USE_S3=False  # Use local storage in dev
+      - UPLOAD_DIR=/app/uploads
+      - TEMP_DIR=/app/temp
+      - TESSERACT_CMD=/usr/bin/tesseract
+      - LOG_LEVEL=DEBUG
+    volumes:
+      - ./:/app  # Mount entire directory for hot reload
+      - ./uploads:/app/uploads
+      - ./temp:/app/temp
+      - ./logs:/app/logs
+    depends_on:
+      - redis
+    networks:
+      - chessduel-dev
+    restart: unless-stopped
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: chessduel-redis-dev
+    ports:
+      - "6379:6379"
+    networks:
+      - chessduel-dev
+    restart: unless-stopped
+
+networks:
+  chessduel-dev:
+    driver: bridge

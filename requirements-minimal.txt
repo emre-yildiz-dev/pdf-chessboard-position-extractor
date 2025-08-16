@@ -1,0 +1,33 @@
+# Minimal requirements for basic functionality (without ML models)
+
+# Core FastAPI
+fastapi[standard]
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+pytesseract
+torch
+torchvision
+
+# PDF Processing
+PyMuPDF==1.24.5
+pdf2image==1.17.0
+
+# Chess Libraries
+python-chess==1.999
+
+# Basic Image Processing
+Pillow==10.3.0
+numpy==1.26.4
+opencv-python==4.9.0.80
+
+# Async
+aiofiles==23.2.1
+
+# HTTP Client
+httpx==0.27.0
+
+# Utilities
+python-dotenv==1.0.1
+loguru==0.7.2
